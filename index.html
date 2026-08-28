@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Omar — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- background grid + glow -->
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<!-- ============ TOP BAR (window chrome + tabs) ============ -->
+<header class="ide-topbar">
+  <div class="ide-topbar__left">
+    <span class="dot dot--red"></span>
+    <span class="dot dot--yellow"></span>
+    <span class="dot dot--green"></span>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab is-active" data-target="hero">
+      <span class="tab__icon">◆</span> home.sh
+    </button>
+    <button class="tab" data-target="about">
+      <span class="tab__icon">◆</span> about.md
+    </button>
+    <button class="tab" data-target="skills">
+      <span class="tab__icon">◆</span> skills.json
+    </button>
+    <button class="tab" data-target="projects">
+      <span class="tab__icon">◆</span> projects/
+    </button>
+    <button class="tab" data-target="contact">
+      <span class="tab__icon">◆</span> contact.sh
+    </button>
+  </nav>
+
+  <button class="explorer-toggle" id="explorerToggle" aria-label="Toggle file explorer">☰</button>
+</header>
+
+<div class="ide-shell">
+
+  <!-- ============ SIDEBAR (file explorer) ============ -->
+  <aside class="explorer" id="explorer">
+    <div class="explorer__title">EXPLORER</div>
+    <ul class="explorer__tree">
+      <li class="explorer__folder">
+        <span class="explorer__folder-name">▾ portfolio</span>
+        <ul>
+          <li data-target="hero" class="explorer__file is-active"><span class="fico">λ</span>home.sh</li>
+          <li data-target="about" class="explorer__file"><span class="fico">▤</span>about.md</li>
+          <li data-target="skills" class="explorer__file"><span class="fico">{}</span>skills.json</li>
+          <li class="explorer__folder-name explorer__folder-name--nested">▾ projects</li>
+          <li class="explorer__file explorer__file--nested" data-target="projects"><span class="fico">▸</span>index.view</li>
+          <li data-target="contact" class="explorer__file"><span class="fico">$</span>contact.sh</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="explorer__status">
+      <div class="status-row"><span class="status-dot"></span> available for work</div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="content">
+
+    <!-- ---------- HERO / TERMINAL ---------- -->
+    <section id="hero" class="section hero">
+      <div class="terminal">
+        <div class="terminal__bar">
+          <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+          <span class="terminal__path">omar@portfolio: ~</span>
+        </div>
+        <div class="terminal__body" id="terminalBody">
+          <!-- typed lines injected by JS -->
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint">
+        <span>scroll</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ---------- ABOUT ---------- -->
+    <section id="about" class="section reveal">
+      <div class="section__label"># about.md</div>
+      <h2 class="section__title">Not just code — <span class="hl-fn">systems that work</span> while you sleep.</h2>
+      <div class="about__grid">
+        <p class="about__text">
+          أنا مبرمج مهتم بـ <span class="hl-str">Python</span> والأتمتة، بحب أحول المهام المتكررة والمملة
+          لسكريبتات وأدوات شغالة لوحدها. بشتغل على مشاريع بتربط بين البرمجة والحلول العملية اليومية،
+          وبستمتع لما الكود يوفر وقت ومجهود حقيقي.
+        </p>
+        <div class="about__meta">
+          <div class="meta-row"><span class="meta-key">focus</span><span class="meta-val">Python · Automation</span></div>
+          <div class="meta-row"><span class="meta-key">status</span><span class="meta-val">open to work</span></div>
+          <div class="meta-row"><span class="meta-key">based_in</span><span class="meta-val">Egypt</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- SKILLS ---------- -->
+    <section id="skills" class="section reveal">
+      <div class="section__label"># skills.json</div>
+      <h2 class="section__title">Tools I reach for</h2>
+      <div class="skills__grid" id="skillsGrid">
+        <!-- injected by JS from a small skills array -->
+      </div>
+    </section>
+
+    <!-- ---------- PROJECTS ---------- -->
+    <section id="projects" class="section reveal">
+      <div class="section__label"># projects/</div>
+      <h2 class="section__title">Selected work</h2>
+      <p class="section__hint">
+        عايز تضيف مشروعك؟ افتح ملف <code>projects-data.js</code> وضيف بياناته — هيظهر هنا أوتوماتيك.
+      </p>
+
+      <div class="projects">
+        <ul class="projects__list" id="projectsList">
+          <!-- injected by JS -->
+        </ul>
+
+        <div class="projects__viewer" id="projectsViewer">
+          <div class="viewer__bar">
+            <span class="viewer__filename" id="viewerFilename">select_a_file.py</span>
+            <div class="viewer__links" id="viewerLinks"></div>
+          </div>
+          <div class="viewer__comment" id="viewerSummary"></div>
+          <div class="viewer__tags" id="viewerTags"></div>
+          <pre class="viewer__code"><code id="viewerCode" class="language-python"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- CONTACT ---------- -->
+    <section id="contact" class="section reveal">
+      <div class="section__label"># contact.sh</div>
+      <h2 class="section__title">Let's build something</h2>
+      <div class="contact">
+        <p class="contact__text">
+          لو عندك مشروع أو فكرة عايز تتنفذ، أو مجرد عايز تتكلم عن كود —
+          تواصل معايا من أي حتة تحت.
+        </p>
+        <div class="contact__links" id="contactLinks">
+          <a class="contact__link" href="mailto:you@example.com">
+            <span class="cl-key">email</span><span class="cl-val">you@example.com</span>
+          </a>
+          <a class="contact__link" href="https://github.com/your-username" target="_blank" rel="noopener">
+            <span class="cl-key">github</span><span class="cl-val">github.com/your-username</span>
+          </a>
+          <a class="contact__link" href="https://linkedin.com/in/your-username" target="_blank" rel="noopener">
+            <span class="cl-key">linkedin</span><span class="cl-val">linkedin.com/in/your-username</span>
+          </a>
+        </div>
+        <p class="contact__note">* غيّر اللينكات دي في index.html بتفاصيلك الحقيقية.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>&copy; <span id="year"></span> Omar — built line by line.</span>
+    </footer>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="projects-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
